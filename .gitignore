@@ -1,0 +1,26 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/routers/__pycache__/
+**/__pycache__/
+**/*.pyc
+backend/.env
+backend/*.json
+backend/*.log
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Trial dataset outputs (keep generator, ignore generated files)
+trial-datasets/sample_thresholds.xlsx
+trial-datasets/sample_absences.xlsx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/settings.json

@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0f1117;
+  --bg-card: #1a1d27;
+  --bg-elevated: #20243a;
+  --border: #2d3148;
+  --border-subtle: #1f2235;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-muted: #312e81;
+  --text-primary: #e8eaf6;
+  --text-secondary: #94a3b8;
+  --text-muted: #4a5568;
+  --critical: #ef4444;
+  --high: #f97316;
+  --medium: #eab308;
+  --success: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-card);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Number displays */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.12);
+}
+
+/* Severity badge */
+.badge-critical { background: rgba(239,68,68,0.12); color: #ef4444; }
+.badge-high { background: rgba(249,115,22,0.12); color: #f97316; }
+.badge-medium { background: rgba(234,179,8,0.12); color: #eab308; }
+
+/* Smooth page transitions */
+.page-enter {
+  animation: slideUp 0.35s ease-out;
+}
+
+/* Heatmap cell */
+.heatmap-cell {
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.heatmap-cell:hover {
+  transform: scale(1.08);
+  filter: brightness(1.2);
+  z-index: 10;
+  position: relative;
+}
+
+/* Wizard step indicator */
+.step-complete { background: var(--accent); }
+.step-active { background: var(--bg-elevated); border: 2px solid var(--accent); }
+.step-pending { background: var(--bg-card); border: 2px solid var(--border); }
+
+/* Input styling */
+input, select, textarea {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.2) !important;
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
